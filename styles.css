@@ -1,0 +1,586 @@
+/* ============================================
+   Proko Dark Theme — Design Tokens
+   ============================================ */
+
+:root {
+  /* Backgrounds */
+  --bg-app: #1c1c1c;
+  --bg-panel: #242424;
+  --bg-hover: rgba(247, 247, 247, 0.06);
+  --bg-input: rgba(247, 247, 247, 0.06);
+  --bg-scrim: rgba(18, 18, 18, 0.35);
+  --bg-scrim-heavy: rgba(18, 18, 18, 0.6);
+  --bg-scrim-light: rgba(18, 18, 18, 0.8);
+  --bg-tag-accent: #3a2422;
+
+  /* Accents */
+  --accent-primary: #e5473c;
+  --accent-primary-hover: #d2382e;
+  --accent-secondary: #19a9f7;
+  --accent-warning: #ffbc00;
+  --accent-success: #97c656;
+
+  /* Text */
+  --text-primary: #e3e3e3;
+  --text-bright: #f7f7f7;
+  --text-muted: #adadad;
+  --text-disabled: #474747;
+  --text-on-accent: #f7f7f7;
+
+  /* Borders */
+  --border-subtle: rgba(247, 247, 247, 0.06);
+  --border-accent: #e5473c;
+
+  /* Shadows */
+  --shadow-card: rgba(0, 0, 0, 0.16) 0px 4px 16px 0px;
+  --shadow-card-heavy: rgba(18, 18, 18, 0.5) 0px 8px 40px 0px;
+  --shadow-header: rgba(0, 0, 0, 0.08) 0px 0px 16px 0px;
+  --shadow-card-deep: rgba(18, 18, 18, 0.8) 0px 8px 40px 0px;
+
+  /* Spacing */
+  --sp-1: 2px;
+  --sp-2: 4px;
+  --sp-3: 8px;
+  --sp-4: 12px;
+  --sp-5: 16px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+  --sp-9: 64px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-button: 8px;
+  --radius-chip: 10px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.2s ease-in;
+  --transition-button: 0.3s;
+  --transition-button-alt: 0.3s cubic-bezier(0.4, 0, 1, 1);
+  --transition-panel: 0.4s;
+  --transition-card: 0.4s cubic-bezier(0.25, 0, 0.25, 1);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(247, 247, 247, 0.12);
+  --scrollbar-thumb-hover: rgba(247, 247, 247, 0.2);
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: var(--bg-app);
+  min-height: 100vh;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-app); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* ============================================
+   Navbar
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sp-9);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-header);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--sp-6);
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-5);
+}
+
+.navbar-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+}
+
+.navbar-subtitle {
+  font-family: "Rubik", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+/* ============================================
+   App Container
+   ============================================ */
+
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--sp-9) + var(--sp-7)) var(--sp-6) var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+/* ============================================
+   Control Panel
+   ============================================ */
+
+.control-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-panel);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.control-label {
+  font-family: "Rubik", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   Custom Dropdown
+   ============================================ */
+
+.custom-dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  width: 100%;
+  height: 40px;
+  background: var(--bg-hover);
+  border: none;
+  border-radius: var(--radius-button);
+  padding: var(--sp-3) var(--sp-5);
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition-fast);
+}
+
+.dropdown-trigger:hover {
+  background: rgba(247, 247, 247, 0.1);
+}
+
+.dropdown-trigger:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.dropdown-trigger:disabled:hover {
+  background: var(--bg-hover);
+}
+
+.dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.custom-dropdown.is-open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  right: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-deep);
+  padding: var(--sp-2);
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.custom-dropdown.is-open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-button);
+  padding: var(--sp-3) var(--sp-5);
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background: var(--bg-hover);
+}
+
+.dropdown-item.is-selected {
+  color: var(--accent-primary);
+}
+
+/* ============================================
+   Text Input
+   ============================================ */
+
+.text-input {
+  width: 100%;
+  height: 40px;
+  background: var(--bg-input);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  padding: var(--sp-3) var(--sp-5);
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border var(--transition-fast);
+}
+
+.text-input::placeholder {
+  color: var(--text-muted);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.button-row {
+  display: flex;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+}
+
+.btn-primary,
+.btn-outline {
+  height: 40px;
+  border-radius: var(--radius-button);
+  padding: var(--sp-3) var(--sp-4);
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  transition: all var(--transition-button);
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+}
+
+.btn-primary:disabled {
+  background: var(--bg-hover);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-primary);
+  border: 1px solid var(--border-accent);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: rgba(229, 71, 60, 0.1);
+}
+
+.btn-outline:disabled {
+  background: transparent;
+  color: var(--text-disabled);
+  border-color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Prompt Display
+   ============================================ */
+
+.prompt-display {
+  background: var(--bg-panel);
+  border-radius: var(--radius-panel);
+  padding: var(--sp-7);
+  box-shadow: var(--shadow-card-heavy);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  align-items: flex-start;
+}
+
+.prompt-tag {
+  background: var(--bg-tag-accent);
+  color: var(--accent-primary);
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: var(--radius-button);
+  padding: var(--sp-1) var(--sp-3);
+  letter-spacing: 0.5px;
+}
+
+.prompt-text {
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.prompt-text.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.prompt-text.animate-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.25, 0, 0.25, 1) forwards;
+}
+
+.prompt-meta {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.difficulty-badge {
+  font-family: "Open Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  padding: var(--sp-1) var(--sp-2);
+  letter-spacing: 0.3px;
+}
+
+.difficulty-badge.beginner {
+  background: rgba(151, 198, 86, 0.15);
+  color: var(--accent-success);
+}
+
+.difficulty-badge.intermediate {
+  background: rgba(255, 188, 0, 0.15);
+  color: var(--accent-warning);
+}
+
+.difficulty-badge.advanced {
+  background: rgba(229, 71, 60, 0.15);
+  color: var(--accent-primary);
+}
+
+.hashtag-badge {
+  font-family: "Open Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: lowercase;
+  border-radius: var(--radius-xs);
+  padding: var(--sp-1) var(--sp-2);
+  background: rgba(25, 169, 247, 0.15);
+  color: var(--accent-secondary);
+}
+
+/* ============================================
+   History Panel
+   ============================================ */
+
+.history-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-chip);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-card);
+}
+
+.panel-title {
+  font-family: "Rubik", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-4);
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.history-empty {
+  font-size: 14px;
+  color: var(--text-disabled);
+  font-style: italic;
+  padding: var(--sp-3);
+}
+
+.history-item {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-button);
+  padding: var(--sp-3);
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  line-height: 20px;
+}
+
+.history-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.history-item-tag {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  background: var(--bg-tag-accent);
+  border-radius: var(--radius-xs);
+  padding: 2px 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.history-item-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.app-footer {
+  text-align: center;
+  padding: var(--sp-8) 0;
+  color: var(--text-disabled);
+  font-size: 12px;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 640px) {
+  .navbar-inner {
+    padding: 0 var(--sp-5);
+  }
+
+  .app-container {
+    padding-left: var(--sp-5);
+    padding-right: var(--sp-5);
+  }
+
+  .prompt-display {
+    padding: var(--sp-6);
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .navbar-subtitle {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Prompt Generator | Proko Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <span class="navbar-title">PROKO PLAYGROUND</span>
+      <span class="navbar-subtitle">ART PROMPT GENERATOR</span>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <section class="control-panel">
+      <div class="control-row">
+        <label class="control-label">PROMPT SOURCE</label>
+        <div class="custom-dropdown" id="sourceDropdown">
+          <button class="dropdown-trigger" type="button">
+            <span class="dropdown-value">Select a source...</span>
+            <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" data-value="builtin">Built-in Library</button>
+            <button class="dropdown-item" data-value="trending">Trending Hashtags</button>
+            <button class="dropdown-item" data-value="user">User-Defined</button>
+            <button class="dropdown-item" data-value="difficulty">Difficulty Levels</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row" id="categoryRow">
+        <label class="control-label">CATEGORY</label>
+        <div class="custom-dropdown" id="categoryDropdown">
+          <button class="dropdown-trigger" type="button" disabled>
+            <span class="dropdown-value">Select a source first...</span>
+            <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu" id="categoryMenu"></div>
+        </div>
+      </div>
+
+      <div class="control-row" id="userInputRow" style="display:none">
+        <label class="control-label">YOUR THEME</label>
+        <input type="text" class="text-input" id="userThemeInput" placeholder="e.g., underwater creatures, cyberpunk cities...">
+      </div>
+
+      <div class="button-row">
+        <button class="btn-primary" id="rollBtn" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path></svg>
+          ROLL
+        </button>
+        <button class="btn-outline" id="rerollBtn" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+          RE-ROLL
+        </button>
+      </div>
+    </section>
+
+    <section class="prompt-display" id="promptDisplay">
+      <div class="prompt-tag" id="promptTag" style="display:none"></div>
+      <p class="prompt-text" id="promptText">Select a prompt source and roll the dice to get your inspiration.</p>
+      <div class="prompt-meta" id="promptMeta"></div>
+    </section>
+
+    <section class="history-panel" id="historyPanel">
+      <h3 class="panel-title">RECENT PROMPTS</h3>
+      <ul class="history-list" id="historyList">
+        <li class="history-empty">No prompts yet. Roll to get started!</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Built for the Proko Playground Project</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Comment Companion",
+  "version": "1.4.0",
+  "description": "Side panel that displays lesson context alongside the Proko comment feed",
+  "permissions": ["activeTab"],
+  "host_permissions": ["https://proko.com/*", "https://www.proko.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://proko.com/*", "https://www.proko.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
